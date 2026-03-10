@@ -1,0 +1,14 @@
+$bp-tablet: 768px;
+$bp-mobile: 425px;
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}

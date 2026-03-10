@@ -1,0 +1,171 @@
+@use './variables' as *;
+
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+
+:root {
+  --color-bg: #f4ede3;
+  --color-surface: rgba(255, 250, 244, 0.88);
+  --color-surface-strong: #fffaf5;
+  --color-text: #241d18;
+  --color-muted: #6f655d;
+  --color-border: rgba(57, 45, 32, 0.12);
+  --color-primary: #4c876c;
+  --color-primary-strong: #0d6e26;
+  --color-danger: #d05548;
+  --color-danger-soft: rgba(208, 85, 72, 0.12);
+  --color-success: #438266;
+  --color-success-soft: rgba(67, 130, 102, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(245, 192, 136, 0.34), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(108, 164, 140, 0.18), transparent 28%),
+    linear-gradient(180deg, #f7f2ea 0%, #f2eadf 100%);
+}
+
+body.is-modal-open {
+  overflow: hidden;
+}
+
+#__nuxt {
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+}
+
+::selection {
+  background: rgba(203, 109, 46, 0.18);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(203, 109, 46, 0.3);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.surface {
+  background: rgba(255, 250, 244, 0.88);
+  border: 1px solid rgba(57, 45, 32, 0.08);
+  border-radius: 1.5rem;
+  box-shadow: 0 1.25rem 3rem rgba(40, 30, 18, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.page {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem 0 3rem;
+}
+
+.page__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.page__title {
+  max-width: 14ch;
+  font-size: clamp(2.1rem, 6vw, 3.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+.page__toolbar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.empty-state,
+.fallback-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.6rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@include tablet {
+  .container {
+    width: min(100%, calc(100% - 1.25rem));
+  }
+
+  .page {
+    padding: 1.1rem 0 2rem;
+  }
+
+  .page__header {
+    align-items: stretch;
+  }
+
+  .page__title {
+    max-width: none;
+  }
+}
