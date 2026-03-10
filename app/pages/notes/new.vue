@@ -4,11 +4,13 @@ useHead({
 })
 
 const notesStore = useNotesStore()
-const draft = ref(notesStore.createEmptyNoteDraft())
+const { present, undo, redo, canUndo, canRedo } = useNoteDraftHistory(
+  notesStore.createEmptyNoteDraft(),
+)
 const isCancelModalOpen = ref(false)
 
 function createNote() {
-  notesStore.addNote(draft.value)
+  notesStore.addNote(present.value)
   navigateTo('/')
 }
 
@@ -21,10 +23,14 @@ function confirmCancel() {
 <template>
   <div class="page">
     <NoteForm
-      v-model="draft"
+      v-model="present"
       heading="Создание новой заметки"
       submit-label="Создать заметку"
+      :can-undo="canUndo"
+      :can-redo="canRedo"
       @cancel="isCancelModalOpen = true"
+      @undo="undo"
+      @redo="redo"
       @submit="createNote"
     />
 

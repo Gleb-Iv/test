@@ -6,46 +6,48 @@ const route = useRoute()
 
 const noteId = computed(() => String(route.params.id ?? ''))
 const note = computed(() => notesStore.getNoteById(noteId.value))
+const { present, reset, undo, redo, canUndo, canRedo } = useNoteDraftHistory(
+  notesStore.createEmptyNoteDraft(),
+)
+const originalDraft = ref<ReturnType<typeof cloneNoteDraft> | null>(null)
+const isCancelModalOpen = ref(false)
+const isDeleteModalOpen = ref(false)
 
 useHead(() => ({
   title: note.value ? `Редактирование: ${note.value.title}` : 'Заметка не найдена',
 }))
 
-const draft = ref<ReturnType<typeof cloneNoteDraft> | null>(null)
-const originalDraft = ref<ReturnType<typeof cloneNoteDraft> | null>(null)
-const isCancelModalOpen = ref(false)
-const isDeleteModalOpen = ref(false)
-
 const isDirty = computed(() => {
-  if (!draft.value || !originalDraft.value) {
+  if (!originalDraft.value) {
     return false
   }
 
-  return !areDraftsEqual(draft.value, originalDraft.value)
+  return !areDraftsEqual(present.value, originalDraft.value)
 })
 
 watch(
   note,
   (currentNote) => {
     if (!currentNote) {
-      draft.value = null
       originalDraft.value = null
+      reset(notesStore.createEmptyNoteDraft())
       return
     }
 
     const nextDraft = cloneNoteDraft(currentNote)
-    draft.value = nextDraft
+
+    reset(nextDraft)
     originalDraft.value = cloneNoteDraft(currentNote)
   },
   { immediate: true },
 )
 
 function saveChanges() {
-  if (!draft.value) {
+  if (!note.value) {
     return
   }
 
-  notesStore.updateNote(noteId.value, draft.value)
+  notesStore.updateNote(noteId.value, present.value)
   navigateTo('/')
 }
 
@@ -64,12 +66,16 @@ function confirmDelete() {
 <template>
   <div class="page">
     <NoteForm
-      v-if="draft && note"
-      v-model="draft"
+      v-if="note"
+      v-model="present"
       heading="Редактирование заметки"
       submit-label="Сохранить изменения"
+      :can-undo="canUndo"
+      :can-redo="canRedo"
       show-delete
       @cancel="isCancelModalOpen = true"
+      @undo="undo"
+      @redo="redo"
       @request-delete="isDeleteModalOpen = true"
       @submit="saveChanges"
     />

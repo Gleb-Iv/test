@@ -127,8 +127,7 @@ onBeforeUnmount(() => {
 }
 
 .base-modal__header,
-.base-modal__body,
-.base-modal__footer {
+.base-modal__body {
   display: grid;
   gap: 0.75rem;
 }
@@ -141,6 +140,7 @@ onBeforeUnmount(() => {
 .base-modal__description {
   color: var(--color-muted);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .base-modal__content {
@@ -149,7 +149,19 @@ onBeforeUnmount(() => {
 
 .base-modal__footer {
   margin-top: 1.3rem;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+@include tablet {
+  .base-modal__footer {
+    flex-direction: column;
+  }
+
+  .base-modal__footer :deep(.base-button) {
+    width: 100%;
+  }
 }
 
 .base-modal__close {
