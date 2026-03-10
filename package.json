@@ -1,0 +1,29 @@
+{
+  "name": "notes-list",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "dev:host": "nuxt dev --host 0.0.0.0",
+    "generate": "nuxt generate",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^5.2.8",
+    "@nuxt/eslint": "^1.15.2",
+    "@pinia/nuxt": "^0.11.3",
+    "eslint": "^9.39.3",
+    "eslint-config-prettier": "^10.1.8",
+    "nuxt": "^4.3.1",
+    "pinia": "^3.0.4",
+    "prettier": "^3.8.1",
+    "sass": "^1.97.3",
+    "vue": "^3.5.29",
+    "vue-router": "^4.6.4"
+  }
+}
